@@ -39,6 +39,8 @@ DEFAULT_API_URL = "http://localhost:3002"
 DEFAULT_REFRESH_INTERVAL = 60  # secunde
 MIN_REFRESH_INTERVAL = 15
 
+CURRENCY_RON = "RON"
+
 # Platforms (entități) pe care le populează integrarea
 PLATFORMS = ["sensor", "binary_sensor", "button", "number", "select"]
 

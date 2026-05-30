@@ -17,13 +17,12 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CURRENCY_LEU
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, MANUFACTURER, MODULE_BUDGET, MODULE_SHOPPING, MODULE_VEHICLES, MODULE_EVENTS
+from .const import CURRENCY_RON, DOMAIN, MANUFACTURER, MODULE_BUDGET, MODULE_SHOPPING, MODULE_VEHICLES, MODULE_EVENTS
 from .coordinator import TalonCoordinator
 
 _LOGGER = logging.getLogger(__name__)
@@ -117,7 +116,7 @@ class TalonEntity(CoordinatorEntity[TalonCoordinator]):
 class TalonComputedSensor(TalonEntity, SensorEntity):
     """Sensor care citește o cheie din coordinator.data['computed']."""
 
-    _attr_native_unit_of_measurement = CURRENCY_LEU
+    _attr_native_unit_of_measurement = CURRENCY_RON
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_device_class = SensorDeviceClass.MONETARY
 
@@ -161,7 +160,7 @@ class TalonSavingsSensor(TalonComputedSensor):
 # ---------- shopping ----------
 
 class TalonShoppingSensor(TalonEntity, SensorEntity):
-    _attr_native_unit_of_measurement = CURRENCY_LEU
+    _attr_native_unit_of_measurement = CURRENCY_RON
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_device_class = SensorDeviceClass.MONETARY
 
@@ -390,7 +389,7 @@ class TalonVehicleExpensesSensor(_VehicleEntityBase, SensorEntity):
     _attr_icon = "mdi:cash-multiple"
     _attr_state_class = SensorStateClass.TOTAL
     _attr_device_class = SensorDeviceClass.MONETARY
-    _attr_native_unit_of_measurement = CURRENCY_LEU
+    _attr_native_unit_of_measurement = CURRENCY_RON
 
     def __init__(self, coordinator, vehicle_id: str) -> None:
         super().__init__(coordinator, vehicle_id)
