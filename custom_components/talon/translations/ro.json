@@ -1,0 +1,86 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectare la TALON",
+        "description": "Introdu URL-ul serverului TALON și credențialele tale.",
+        "data": {
+          "api_url": "URL server",
+          "email": "Email",
+          "password": "Parolă"
+        }
+      },
+      "options": {
+        "title": "TALON — opțiuni inițiale",
+        "description": "Alege locuința implicită și ce module să fie active.",
+        "data": {
+          "household_id": "Locuință implicită",
+          "refresh_interval": "Interval de refresh (secunde)",
+          "budget": "Buget",
+          "shopping": "Listă cumpărături",
+          "vehicles": "Vehicule",
+          "documents": "Documente",
+          "events": "Evenimente",
+          "bills": "Plăți recurente",
+          "reminders": "Reminder-e"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email sau parolă greșită.",
+      "cannot_connect": "Nu pot ajunge la serverul TALON. Verifică URL-ul.",
+      "unknown": "Eroare neașteptată la configurare."
+    },
+    "abort": {
+      "already_configured": "Acest cont este deja configurat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni TALON",
+        "data": {
+          "household_id": "Locuință implicită",
+          "refresh_interval": "Interval de refresh (secunde)",
+          "budget": "Buget",
+          "shopping": "Listă cumpărături",
+          "vehicles": "Vehicule",
+          "documents": "Documente",
+          "events": "Evenimente",
+          "bills": "Plăți recurente",
+          "reminders": "Reminder-e"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_shopping_item": {
+      "name": "Adaugă produs pe listă",
+      "description": "Adaugă un produs pe lista de cumpărături TALON."
+    },
+    "mark_item_bought": {
+      "name": "Marchează ca cumpărat",
+      "description": "Marchează un produs ca fiind cumpărat și creează opțional o cheltuială."
+    },
+    "add_expense": {
+      "name": "Adaugă cheltuială",
+      "description": "Înregistrează o cheltuială în TALON."
+    },
+    "add_income": {
+      "name": "Adaugă venit",
+      "description": "Înregistrează un venit în TALON."
+    },
+    "add_event": {
+      "name": "Adaugă eveniment",
+      "description": "Creează un eveniment de locuință cu notificări opționale."
+    },
+    "pay_bill": {
+      "name": "Marchează factură ca plătită",
+      "description": "Marchează o plată recurentă ca fiind achitată."
+    },
+    "refresh": {
+      "name": "Reîmprospătează datele",
+      "description": "Forțează un refresh imediat al datelor TALON."
+    }
+  }
+}

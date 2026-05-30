@@ -1,0 +1,401 @@
+# Servicii expuse de integrarea TALON.
+# Pot fi apelate din UI Developer Tools > Services, automatizări, scripts.
+
+add_shopping_item:
+  name: Adaugă produs pe lista de cumpărături
+  description: Adaugă un produs pe lista TALON. Opțional, leagă-l de un buget.
+  fields:
+    name:
+      name: Nume produs
+      required: true
+      example: "Lapte"
+      selector:
+        text:
+    quantity:
+      name: Cantitate
+      required: false
+      default: 1
+      example: 2
+      selector:
+        number:
+          min: 0.01
+          step: 0.01
+          mode: box
+    estimated_price:
+      name: Preț estimat
+      required: false
+      example: 12.5
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      name: Categorie
+      required: false
+      example: "Alimente"
+      selector:
+        text:
+    store:
+      name: Magazin
+      required: false
+      selector:
+        text:
+    notes:
+      name: Notițe
+      required: false
+      selector:
+        text:
+    linked_budget_category_key:
+      name: Cheie buget legat
+      description: Cheia unui BudgetCategory din locuință (ex. "mancare").
+      required: false
+      selector:
+        text:
+
+update_shopping_item:
+  name: Actualizează produs
+  description: Modifică câmpurile unui produs existent.
+  fields:
+    item_id:
+      name: ID produs
+      required: true
+      selector:
+        text:
+    name:
+      required: false
+      selector:
+        text:
+    quantity:
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    estimated_price:
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    actual_price:
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    notes:
+      required: false
+      selector:
+        text:
+
+remove_shopping_item:
+  name: Șterge produs din listă
+  fields:
+    item_id:
+      required: true
+      selector:
+        text:
+
+mark_item_bought:
+  name: Marchează ca cumpărat
+  description: Marchează un produs ca achiziționat și (opțional) creează o cheltuială.
+  fields:
+    item_id:
+      required: true
+      selector:
+        text:
+    actual_price:
+      name: Preț real
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    store:
+      name: Magazin
+      required: false
+      selector:
+        text:
+    payment_method:
+      name: Metodă plată
+      required: false
+      selector:
+        select:
+          options:
+            - cash
+            - card
+
+clear_shopping_list:
+  name: Curăță lista de cumpărături
+  fields:
+    status:
+      name: Doar status
+      description: 'Dacă e setat ("planned" / "bought" / "cancelled"), șterge doar acel status.'
+      required: false
+      selector:
+        select:
+          options:
+            - planned
+            - bought
+            - cancelled
+
+sync_shopping_list:
+  name: Sincronizare manuală
+  description: Forțează refresh-ul listei de cumpărături.
+
+add_expense:
+  name: Adaugă cheltuială
+  description: Înregistrează o cheltuială pe locuința implicită.
+  fields:
+    amount:
+      required: true
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      required: true
+      example: "Combustibil"
+      selector:
+        text:
+    description:
+      name: Descriere / titlu
+      required: false
+      selector:
+        text:
+    date:
+      required: false
+      selector:
+        date:
+    vehicle_id:
+      required: false
+      selector:
+        text:
+    payment_method:
+      required: false
+      selector:
+        select:
+          options:
+            - cash
+            - card
+    from_income_id:
+      required: false
+      selector:
+        text:
+
+add_income:
+  name: Adaugă venit
+  fields:
+    amount:
+      required: true
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      required: true
+      example: "Salariu"
+      selector:
+        text:
+    description:
+      required: false
+      selector:
+        text:
+    date:
+      required: false
+      selector:
+        date:
+    payment_method:
+      required: false
+      selector:
+        select:
+          options:
+            - cash
+            - card
+
+update_transaction:
+  name: Actualizează tranzacție
+  fields:
+    transaction_id:
+      required: true
+      selector:
+        text:
+    kind:
+      required: true
+      selector:
+        select:
+          options:
+            - expense
+            - income
+    amount:
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+
+delete_transaction:
+  name: Șterge tranzacție
+  fields:
+    transaction_id:
+      required: true
+      selector:
+        text:
+    kind:
+      required: true
+      selector:
+        select:
+          options:
+            - expense
+            - income
+
+add_event:
+  name: Adaugă eveniment
+  fields:
+    title:
+      required: true
+      selector:
+        text:
+    start_date:
+      required: true
+      selector:
+        date:
+    start_time:
+      required: false
+      selector:
+        time:
+    location:
+      required: false
+      selector:
+        text:
+    lead_minutes:
+      name: Minute-înainte pentru notificare
+      description: "Listă, ex.: [10, 60, 1440]"
+      required: false
+      selector:
+        object:
+
+mark_event_done:
+  name: Marchează eveniment ca finalizat
+  fields:
+    event_id:
+      required: true
+      selector:
+        text:
+
+delete_event:
+  name: Șterge eveniment
+  fields:
+    event_id:
+      required: true
+      selector:
+        text:
+
+add_vehicle:
+  name: Adaugă vehicul
+  fields:
+    plate:
+      required: true
+      selector:
+        text:
+    brand:
+      required: true
+      selector:
+        text:
+    model:
+      required: true
+      selector:
+        text:
+    year:
+      required: true
+      selector:
+        number:
+          min: 1900
+          max: 2100
+          mode: box
+    fuel:
+      required: false
+      selector:
+        select:
+          options:
+            - Benzina
+            - Motorina
+            - Hybrid
+            - GPL
+            - Electric
+
+update_vehicle_mileage:
+  name: Actualizează kilometraj
+  fields:
+    vehicle_id:
+      required: true
+      selector:
+        text:
+    mileage:
+      required: true
+      selector:
+        number:
+          min: 0
+          step: 1
+          mode: box
+
+set_vehicle_available:
+  name: Marchează vehiculul ca disponibil
+  fields:
+    vehicle_id:
+      required: true
+      selector:
+        text:
+
+set_vehicle_unavailable:
+  name: Marchează vehiculul ca indisponibil
+  fields:
+    vehicle_id:
+      required: true
+      selector:
+        text:
+    reason:
+      required: false
+      selector:
+        text:
+
+add_vehicle_expense:
+  name: Adaugă cheltuială pe vehicul
+  description: Înregistrează direct o cheltuială tip "Combustibil" sau "Service" pentru vehicul.
+  fields:
+    vehicle_id:
+      required: true
+      selector:
+        text:
+    amount:
+      required: true
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      required: true
+      example: "Combustibil"
+      selector:
+        text:
+
+pay_bill:
+  name: Marchează factură ca plătită
+  fields:
+    bill_id:
+      required: true
+      selector:
+        text:
+
+refresh:
+  name: Reîmprospătează datele TALON
+  description: Forțează un refresh imediat al tuturor datelor.

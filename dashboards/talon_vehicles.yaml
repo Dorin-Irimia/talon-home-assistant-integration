@@ -1,0 +1,68 @@
+# Dashboard vehicule TALON.
+# Pentru fiecare vehicul ai un device cu mai multe entități; aici e un șablon.
+# Înlocuiește `<vehicle_id>` cu ID-ul real sau folosește `custom:auto-entities`.
+
+title: Vehicule
+path: talon-vehicles
+icon: mdi:car
+cards:
+  - type: vertical-stack
+    cards:
+      - type: markdown
+        content: "# 🚗 Vehiculele tale"
+
+      # Card pentru fiecare vehicul — duplică blocul de mai jos pentru fiecare ID.
+      - type: entities
+        title: Vehicul B 123 ABC
+        show_header_toggle: false
+        state_color: true
+        entities:
+          - entity: binary_sensor.talon_vehicul_b_123_abc_disponibil
+            name: Disponibil
+          - entity: binary_sensor.talon_vehicul_b_123_abc_are_alerte
+            name: Alerte
+          - entity: sensor.talon_vehicul_b_123_abc_status
+            name: Status
+          - entity: number.talon_vehicul_b_123_abc_seteaza_kilometraj
+            name: Kilometraj
+          - type: section
+            label: Scadențe
+          - entity: sensor.talon_vehicul_b_123_abc_itp
+          - entity: sensor.talon_vehicul_b_123_abc_rca
+          - entity: sensor.talon_vehicul_b_123_abc_casco
+          - entity: sensor.talon_vehicul_b_123_abc_rovinieta
+          - type: section
+            label: Cheltuieli
+          - entity: sensor.talon_vehicul_b_123_abc_cheltuieli_totale
+
+      - type: entities
+        title: Acțiuni rapide
+        entities:
+          - type: button
+            name: Marchează indisponibil
+            icon: mdi:car-off
+            tap_action:
+              action: call-service
+              service: talon.set_vehicle_unavailable
+              service_data:
+                vehicle_id: REPLACE_WITH_VEHICLE_ID
+                reason: "În service"
+          - type: button
+            name: Marchează disponibil
+            icon: mdi:car-key
+            tap_action:
+              action: call-service
+              service: talon.set_vehicle_available
+              service_data:
+                vehicle_id: REPLACE_WITH_VEHICLE_ID
+          - type: button
+            name: Cheltuială combustibil 200 lei
+            icon: mdi:gas-station
+            tap_action:
+              action: call-service
+              service: talon.add_vehicle_expense
+              service_data:
+                vehicle_id: REPLACE_WITH_VEHICLE_ID
+                amount: 200
+                category: combustibil
+                description: Alimentare

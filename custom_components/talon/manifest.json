@@ -1,0 +1,13 @@
+{
+  "domain": "talon",
+  "name": "TALON",
+  "version": "1.0.0",
+  "documentation": "https://github.com/your-org/talon-home-assistant-integration",
+  "issue_tracker": "https://github.com/your-org/talon-home-assistant-integration/issues",
+  "codeowners": ["@dirimia436"],
+  "config_flow": true,
+  "iot_class": "cloud_polling",
+  "requirements": ["aiohttp>=3.9.0"],
+  "dependencies": [],
+  "integration_type": "service"
+}

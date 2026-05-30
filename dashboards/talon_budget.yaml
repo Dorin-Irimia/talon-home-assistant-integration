@@ -1,0 +1,89 @@
+# Dashboard buget TALON — venituri, cheltuieli, soldul cash/card, economii.
+
+title: Buget
+path: talon-budget
+icon: mdi:wallet
+cards:
+  - type: vertical-stack
+    cards:
+      - type: markdown
+        content: "# 💰 Buget — luna curentă"
+
+      - type: horizontal-stack
+        cards:
+          - type: statistic
+            entity: sensor.talon_venituri_luna
+            stat_type: state
+            name: Venituri
+          - type: statistic
+            entity: sensor.talon_cheltuieli_luna
+            stat_type: state
+            name: Cheltuieli
+          - type: statistic
+            entity: sensor.talon_buget_ramas
+            stat_type: state
+            name: Sold
+          - type: statistic
+            entity: sensor.talon_economii_luna
+            stat_type: state
+            name: Economii
+
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.talon_sold_cash
+            name: 💵 Cash
+            min: -2000
+            max: 10000
+            severity:
+              green: 1000
+              yellow: 0
+              red: -500
+          - type: gauge
+            entity: sensor.talon_sold_card
+            name: 💳 Card
+            min: -2000
+            max: 10000
+            severity:
+              green: 1000
+              yellow: 0
+              red: -500
+
+      - type: history-graph
+        title: Trend buget (30 zile)
+        hours_to_show: 720
+        entities:
+          - entity: sensor.talon_venituri_luna
+          - entity: sensor.talon_cheltuieli_luna
+          - entity: sensor.talon_buget_ramas
+
+      - type: entities
+        title: Acțiuni rapide
+        show_header_toggle: false
+        entities:
+          - type: button
+            name: Adaugă cheltuială
+            icon: mdi:cash-minus
+            tap_action:
+              action: call-service
+              service: talon.add_expense
+              service_data:
+                amount: 50
+                category: "altele"
+                description: "Cheltuială ad-hoc"
+          - type: button
+            name: Adaugă venit
+            icon: mdi:cash-plus
+            tap_action:
+              action: call-service
+              service: talon.add_income
+              service_data:
+                amount: 100
+                category: "altele"
+                description: "Venit ad-hoc"
+          - type: button
+            name: Refresh
+            icon: mdi:refresh
+            tap_action:
+              action: call-service
+              service: talon.refresh

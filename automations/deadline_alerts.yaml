@@ -1,0 +1,94 @@
+# Automatizări pentru scadențe RCA / ITP / Rovinietă / CASCO + documente.
+# Aceste exemple folosesc sensorii per-vehicul. Înlocuiește ID-ul vehiculului
+# cu cel real din TALON.
+
+- alias: "TALON - RCA expiră în 30 zile"
+  trigger:
+    - platform: numeric_state
+      entity_id:
+        - sensor.talon_vehicul_b_123_abc_rca
+      below: 31
+      above: 29
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🛡️ RCA expiră curând"
+        message: >
+          RCA pentru {{ trigger.to_state.attributes.label }} expiră în 30 zile.
+
+- alias: "TALON - RCA expiră în 14 zile"
+  trigger:
+    - platform: numeric_state
+      entity_id:
+        - sensor.talon_vehicul_b_123_abc_rca
+      below: 15
+      above: 13
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🛡️ RCA — 2 săptămâni"
+        message: "RCA expiră în 14 zile."
+
+- alias: "TALON - RCA expiră în 7 zile"
+  trigger:
+    - platform: numeric_state
+      entity_id:
+        - sensor.talon_vehicul_b_123_abc_rca
+      below: 8
+      above: 6
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🚨 RCA — 1 săptămână!"
+        message: "RCA expiră în 7 zile."
+
+- alias: "TALON - ITP expiră în 7 zile"
+  trigger:
+    - platform: numeric_state
+      entity_id:
+        - sensor.talon_vehicul_b_123_abc_itp
+      below: 8
+      above: 6
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🔧 ITP în 7 zile"
+        message: "Programează ITP-ul."
+
+- alias: "TALON - Document care expiră"
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.talon_documente_care_expira
+      to: "on"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "📄 Document expiră"
+        message: >
+          {{ state_attr('sensor.talon_documente_care_expira', 'documents') | length }}
+          documente expiră în următoarele 30 zile.
+
+- alias: "TALON - Restanțe noi"
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.talon_are_restante
+      to: "on"
+  action:
+    - service: notify.persistent_notification
+      data:
+        title: "🚨 Restanțe TALON"
+        message: >
+          Există {{ states('sensor.talon_restante') }} elemente restante.
+          Verifică dashboard-ul „Scadențe".
+
+- alias: "TALON - Vehicul indisponibil"
+  trigger:
+    - platform: state
+      entity_id:
+        - binary_sensor.talon_vehicul_b_123_abc_disponibil
+      to: "off"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🚗 Vehicul indisponibil"
+        message: "Un vehicul a fost marcat ca indisponibil."

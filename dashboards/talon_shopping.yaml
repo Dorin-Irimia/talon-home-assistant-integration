@@ -1,0 +1,88 @@
+# Dashboard listă cumpărături TALON.
+# Listele detaliate sunt în atributele entităților (sensor.talon_*), folosește
+# `custom:button-card` sau `markdown` pentru randare detaliată.
+
+title: Cumpărături
+path: talon-shopping
+icon: mdi:cart
+cards:
+  - type: vertical-stack
+    cards:
+      - type: markdown
+        content: "# 🛒 Listă cumpărături"
+
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            name: Cost estimat vs buget rămas
+            entity: sensor.talon_cost_estimat_lista_cumparaturi
+            min: 0
+            max: 1000
+          - type: entity
+            entity: sensor.talon_disponibil_dupa_cumparaturi
+            name: Bani după cumpărături
+
+      - type: glance
+        columns: 3
+        entities:
+          - entity: sensor.talon_produse_planificate
+            name: Planificate
+          - entity: sensor.talon_produse_cumparate
+            name: Cumpărate
+          - entity: sensor.talon_cost_real_cumparaturi
+            name: Cost real
+
+      # Formular rapid de adăugare
+      - type: entities
+        title: ➕ Adaugă produs
+        show_header_toggle: false
+        entities:
+          - type: call-service
+            name: Lapte (2 buc, ~12 lei)
+            icon: mdi:cup
+            service: talon.add_shopping_item
+            service_data:
+              name: Lapte
+              quantity: 2
+              estimated_price: 12
+              category: Alimente
+          - type: call-service
+            name: Pâine (1 buc, ~5 lei)
+            icon: mdi:bread-slice
+            service: talon.add_shopping_item
+            service_data:
+              name: Pâine
+              quantity: 1
+              estimated_price: 5
+              category: Alimente
+
+      # Listă produse — folosește un custom:auto-entities sau markdown cu template
+      - type: markdown
+        title: 📝 Produse planificate
+        content: |
+          {% set items = state_attr('sensor.talon_produse_planificate', 'items') or [] %}
+          {% if items|length == 0 %}
+          *Niciun produs pe listă.*
+          {% else %}
+          {% for it in items %}
+          - **{{ it.name }}** — {{ it.quantity }} {{ it.unit }} · est. {{ it.estimatedPrice }} {{ it.currency }}
+          {% endfor %}
+          {% endif %}
+
+      - type: entities
+        title: Acțiuni
+        entities:
+          - type: button
+            name: Sincronizează
+            icon: mdi:cloud-sync
+            tap_action:
+              action: call-service
+              service: talon.sync_shopping_list
+          - type: button
+            name: Curăță produse cumpărate
+            icon: mdi:broom
+            tap_action:
+              action: call-service
+              service: talon.clear_shopping_list
+              service_data:
+                status: bought

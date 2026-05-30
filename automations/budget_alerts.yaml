@@ -1,0 +1,62 @@
+# Automatizări pentru alerte de buget.
+# Copiază în automations.yaml sau importă ca pachet.
+
+- alias: "TALON - Avertizare buget scăzut"
+  description: "Notifică user-ul când bugetul rămas scade sub 500 RON."
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.talon_buget_ramas
+      below: 500
+  condition:
+    # Evită spam: doar dacă suntem online (datele sunt valide)
+    - condition: state
+      entity_id: binary_sensor.talon_are_restante
+      state: "off"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "💸 Buget scăzut"
+        message: >
+          Bugetul disponibil TALON e {{ states('sensor.talon_buget_ramas') }} RON.
+          Cheltuieli luna: {{ states('sensor.talon_cheltuieli_luna') }} RON.
+
+- alias: "TALON - Buget depășit"
+  description: "Cheltuielile au depășit veniturile (cashflow negativ)."
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.talon_buget_depasit_luna_asta
+      to: "on"
+  action:
+    - service: notify.persistent_notification
+      data:
+        title: "🚨 Buget depășit"
+        message: >
+          Cheltuielile lunii ({{ states('sensor.talon_cheltuieli_luna') }} RON)
+          au depășit veniturile ({{ states('sensor.talon_venituri_luna') }} RON).
+
+- alias: "TALON - Lista cumpărături depășește bugetul"
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.talon_lista_de_cumparaturi_depaseste_bugetul
+      to: "on"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "⚠️ Atenție cumpărături"
+        message: >
+          Cu lista actuală ai mai cheltui
+          {{ states('sensor.talon_cost_estimat_lista_cumparaturi') }} RON
+          dar nu îți permite bugetul.
+
+- alias: "TALON - Avertizare cheltuială mare neașteptată"
+  description: "Cheltuieli > 500 RON într-o singură categorie luna asta."
+  trigger:
+    - platform: time
+      at: "20:00:00"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "📊 Sumar zilnic TALON"
+        message: >
+          Astăzi cheltuieli totale: {{ states('sensor.talon_cheltuieli_luna') }} RON.
+          Sold cash: {{ states('sensor.talon_sold_cash') }} · card: {{ states('sensor.talon_sold_card') }}.

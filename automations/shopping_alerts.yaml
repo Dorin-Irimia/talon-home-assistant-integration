@@ -1,0 +1,53 @@
+# Automatizări pentru lista de cumpărături.
+
+- alias: "TALON - Cineva în Kaufland → ofer să scanez lista"
+  description: >
+    Când telefonul intră în geofence-ul unui magazin, trimite notificare cu
+    lista de produse rămase de cumpărat. Funcționează doar dacă ai zonă
+    `kaufland_baciu` configurată.
+  trigger:
+    - platform: zone
+      entity_id: person.macbook
+      zone: zone.kaufland_baciu
+      event: enter
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🛒 Listă cumpărături"
+        message: >
+          {{ state_attr('sensor.talon_produse_planificate', 'items')
+             | map(attribute='name') | join(', ') }}
+
+- alias: "TALON - Buton ușă: adaugă pâine pe listă"
+  description: Tap pe un buton fizic / NFC adaugă pâine automat pe listă.
+  trigger:
+    - platform: event
+      event_type: tag_scanned
+      event_data:
+        tag_id: "TALON_PAINE_TAG"
+  action:
+    - service: talon.add_shopping_item
+      data:
+        name: Pâine
+        quantity: 1
+        estimated_price: 5
+        category: Alimente
+    - service: notify.mobile_app
+      data:
+        title: "🛒 Adăugat pe listă"
+        message: "Pâine (5 lei est.)"
+
+- alias: "TALON - Avertizare la 80% din buget"
+  trigger:
+    - platform: template
+      value_template: >
+        {% set buget = states('sensor.talon_venituri_luna') | float(0) %}
+        {% set cheltuit = states('sensor.talon_cheltuieli_luna') | float(0) %}
+        {{ buget > 0 and (cheltuit / buget) >= 0.8 }}
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "⚠️ 80% din buget consumat"
+        message: >
+          Ai cheltuit {{ states('sensor.talon_cheltuieli_luna') }} RON
+          din {{ states('sensor.talon_venituri_luna') }} RON.

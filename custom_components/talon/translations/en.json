@@ -1,0 +1,86 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to TALON",
+        "description": "Enter the URL of your TALON server and your credentials.",
+        "data": {
+          "api_url": "Server URL",
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "options": {
+        "title": "TALON — initial options",
+        "description": "Pick the default household and which modules to enable.",
+        "data": {
+          "household_id": "Default household",
+          "refresh_interval": "Refresh interval (seconds)",
+          "budget": "Budget",
+          "shopping": "Shopping list",
+          "vehicles": "Vehicles",
+          "documents": "Documents",
+          "events": "Events",
+          "bills": "Recurring bills",
+          "reminders": "Reminders"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email or password.",
+      "cannot_connect": "Cannot reach TALON server. Check the URL.",
+      "unknown": "Unexpected error during setup."
+    },
+    "abort": {
+      "already_configured": "This account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TALON options",
+        "data": {
+          "household_id": "Default household",
+          "refresh_interval": "Refresh interval (seconds)",
+          "budget": "Budget",
+          "shopping": "Shopping list",
+          "vehicles": "Vehicles",
+          "documents": "Documents",
+          "events": "Events",
+          "bills": "Recurring bills",
+          "reminders": "Reminders"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_shopping_item": {
+      "name": "Add shopping item",
+      "description": "Add a product to the TALON shopping list."
+    },
+    "mark_item_bought": {
+      "name": "Mark shopping item as bought",
+      "description": "Mark a product as purchased and optionally create an expense."
+    },
+    "add_expense": {
+      "name": "Add expense",
+      "description": "Record an expense in TALON."
+    },
+    "add_income": {
+      "name": "Add income",
+      "description": "Record an income in TALON."
+    },
+    "add_event": {
+      "name": "Add event",
+      "description": "Create a household event with optional reminders."
+    },
+    "pay_bill": {
+      "name": "Mark bill as paid",
+      "description": "Mark a recurring bill as paid."
+    },
+    "refresh": {
+      "name": "Refresh data",
+      "description": "Force refresh of all TALON data."
+    }
+  }
+}

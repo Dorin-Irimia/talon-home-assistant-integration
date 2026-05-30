@@ -1,0 +1,60 @@
+# Dashboard scadențe + documente expirante.
+
+title: Scadențe
+path: talon-deadlines
+icon: mdi:calendar-clock
+cards:
+  - type: vertical-stack
+    cards:
+      - type: markdown
+        content: "# ⏰ Scadențe și documente"
+
+      - type: horizontal-stack
+        cards:
+          - type: entity
+            entity: sensor.talon_urmatoarea_scadenta
+            name: Urmează
+          - type: entity
+            entity: sensor.talon_restante
+            name: Restanțe
+          - type: entity
+            entity: sensor.talon_documente_care_expira
+            name: Doc. expiră
+
+      - type: markdown
+        title: 📋 Lista completă (60 zile)
+        content: |
+          {% set items = state_attr('sensor.talon_evenimente_apropiate', 'items') or [] %}
+          {% if items|length == 0 %}
+          *Nimic în următoarele 30 zile.*
+          {% else %}
+          | Tip | Detaliu | Dată | În |
+          |-----|---------|------|----|
+          {% for it in items %}
+          | {{ it.kind }} | {{ it.label }} | {{ it.date }} | {{ it.days }} zile |
+          {% endfor %}
+          {% endif %}
+
+      - type: markdown
+        title: 🚨 Restanțe
+        content: |
+          {% set items = state_attr('sensor.talon_restante', 'items') or [] %}
+          {% if items|length == 0 %}
+          *Nicio restanță. 🎉*
+          {% else %}
+          {% for it in items %}
+          - **{{ it.label }}** — restant de {{ it.days * -1 }} zile (data: {{ it.date }})
+          {% endfor %}
+          {% endif %}
+
+      - type: markdown
+        title: 📄 Documente care expiră curând
+        content: |
+          {% set docs = state_attr('sensor.talon_documente_care_expira', 'documents') or [] %}
+          {% if docs|length == 0 %}
+          *Niciun document nu expiră în 30 zile.*
+          {% else %}
+          {% for d in docs %}
+          - **{{ d.name }}** ({{ d.type }}) — expiră {{ d.expiryDate }}
+          {% endfor %}
+          {% endif %}

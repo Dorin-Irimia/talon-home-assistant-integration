@@ -1,0 +1,83 @@
+# Dashboard principal TALON — vedere de ansamblu.
+# Copiază sub `views:` în Lovelace dashboard YAML, sau import-uri ca panel separat.
+
+title: TALON
+path: talon
+icon: mdi:home-analytics
+theme: default
+badges: []
+cards:
+  - type: vertical-stack
+    cards:
+      - type: markdown
+        content: |
+          # 🏠 TALON
+          Vedere de ansamblu: buget, cheltuieli, scadențe, vehicule.
+
+      # Rând 1: buget + scadențe critice
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            name: Buget rămas
+            entity: sensor.talon_buget_ramas
+            min: -1000
+            max: 5000
+            severity:
+              green: 1000
+              yellow: 0
+              red: -500
+          - type: entity
+            entity: binary_sensor.talon_are_restante
+            name: Restanțe
+            icon: mdi:alert-circle
+          - type: entity
+            entity: sensor.talon_urmatoarea_scadenta
+            name: Următoarea scadență
+
+      # Rând 2: cash/card + cumpărături
+      - type: glance
+        title: Soldul lunii
+        columns: 4
+        entities:
+          - entity: sensor.talon_venituri_luna
+            name: Venituri
+            icon: mdi:cash-plus
+          - entity: sensor.talon_cheltuieli_luna
+            name: Cheltuieli
+            icon: mdi:cash-minus
+          - entity: sensor.talon_sold_cash
+            name: Cash
+            icon: mdi:cash
+          - entity: sensor.talon_sold_card
+            name: Card
+            icon: mdi:credit-card
+
+      - type: glance
+        title: Listă cumpărături
+        columns: 4
+        entities:
+          - entity: sensor.talon_cost_estimat_lista_cumparaturi
+            name: Estimat
+          - entity: sensor.talon_cost_real_cumparaturi
+            name: Real
+          - entity: sensor.talon_produse_planificate
+            name: Planificate
+          - entity: sensor.talon_disponibil_dupa_cumparaturi
+            name: Disponibil după
+
+      # Rând 3: lista de scadențe + atenționări
+      - type: entities
+        title: ⚠️ Atenționări active
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.talon_buget_depasit_luna_asta
+          - entity: binary_sensor.talon_lista_de_cumparaturi_depaseste_bugetul
+          - entity: binary_sensor.talon_documente_care_expira
+          - entity: binary_sensor.talon_are_restante
+
+      - type: entities
+        title: 📅 Scadențe în următoarele 60 zile
+        entity: sensor.talon_evenimente_apropiate
+        show_header_toggle: false
+        # Atributul `items` conține lista detaliată — folosește un card markdown
+        # custom dacă vrei să afișezi toate intrările frumos.
